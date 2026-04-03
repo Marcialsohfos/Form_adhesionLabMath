@@ -89,6 +89,7 @@
             display: flex;
             gap: 2rem;
             list-style: none;
+            align-items: center;
         }
         
         .nav-link {
@@ -100,6 +101,30 @@
         
         .nav-link:hover {
             color: var(--primary);
+        }
+        
+        /* Language Switch Button */
+        .lang-switch {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .lang-switch:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+        
+        .lang-switch i {
+            font-size: 1rem;
         }
         
         /* Hero Section */
@@ -228,9 +253,15 @@
             </div>
             
             <ul class="nav-menu">
-                <li><a href="/" class="nav-link">Accueil</a></li>
-                <li><a href="/membership.html" class="nav-link">Adhésion</a></li>
-                <li><a href="/admin-memberships.html" class="nav-link">Admin</a></li>
+                <li><a href="/" class="nav-link" data-key="nav-home">Accueil</a></li>
+                <li><a href="/membership.html" class="nav-link" data-key="nav-membership">Adhésion</a></li>
+                <li><a href="/admin-memberships.html" class="nav-link" data-key="nav-admin">Admin</a></li>
+                <li>
+                    <button class="lang-switch" id="langSwitch">
+                        <i class="fas fa-globe"></i>
+                        <span id="langText">FR</span>
+                    </button>
+                </li>
             </ul>
         </div>
     </nav>
@@ -241,15 +272,15 @@
             <h1 class="hero-title">
                 Lab_<span class="gradient-text">Math</span>
             </h1>
-            <p class="hero-description">
+            <p class="hero-description" data-key="hero-desc">
                 Laboratoire de Mathématiques Appliquées<br>
                 Recherche & Innovation
             </p>
             <div>
-                <a href="/membership.html" class="btn btn-primary">
+                <a href="/membership.html" class="btn btn-primary" data-key="btn-join">
                     <i class="fas fa-user-plus"></i> Rejoindre le laboratoire
                 </a>
-                <a href="/admin-memberships.html" class="btn btn-outline">
+                <a href="/admin-memberships.html" class="btn btn-outline" data-key="btn-admin">
                     <i class="fas fa-lock"></i> Espace Admin
                 </a>
             </div>
@@ -261,18 +292,18 @@
         <div class="cards-grid">
             <div class="card">
                 <div class="card-icon">∫</div>
-                <h3>Mathématiques Appliquées</h3>
-                <p>Recherche de pointe en modélisation mathématique et algorithmique.</p>
+                <h3 data-key="card1-title">Mathématiques Appliquées</h3>
+                <p data-key="card1-desc">Recherche de pointe en modélisation mathématique et algorithmique.</p>
             </div>
             <div class="card">
                 <div class="card-icon">∑</div>
-                <h3>Innovation</h3>
-                <p>Développement de solutions innovantes pour les défis contemporains.</p>
+                <h3 data-key="card2-title">Innovation</h3>
+                <p data-key="card2-desc">Développement de solutions innovantes pour les défis contemporains.</p>
             </div>
             <div class="card">
                 <div class="card-icon">∏</div>
-                <h3>Collaboration</h3>
-                <p>Un réseau de chercheurs et d'experts en mathématiques appliquées.</p>
+                <h3 data-key="card3-title">Collaboration</h3>
+                <p data-key="card3-desc">Un réseau de chercheurs et d'experts en mathématiques appliquées.</p>
             </div>
         </div>
     </section>
@@ -283,22 +314,142 @@
             <div class="footer-content">
                 <div>
                     <h3>Lab_Math</h3>
-                    <p>Laboratoire de Mathématiques Appliquées et de modélisation des phénomènes démographiques et autres</p>
+                    <p data-key="footer-desc">Laboratoire de Mathématiques Appliquées et de modélisation des phénomènes démographiques et autres</p>
                 </div>
                 <div>
-                    <h4>Liens rapides</h4>
+                    <h4 data-key="footer-links">Liens rapides</h4>
                     <ul style="list-style: none;">
-                        <li><a href="/membership.html" style="color: var(--primary); text-decoration: none;">Devenir Partenaire Stratégique ou Demander une expertise technique
-</a></li>
-                        <li><a href="/admin-memberships.html" style="color: var(--primary); text-decoration: none;">Admin</a></li>
+                        <li><a href="/membership.html" style="color: var(--primary); text-decoration: none;" data-key="footer-partner">Devenir Partenaire Stratégique ou Demander une expertise technique</a></li>
+                        <li><a href="/admin-memberships.html" style="color: var(--primary); text-decoration: none;" data-key="footer-admin">Admin</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Lab_Math. Tous droits réservés.</p>
+                <p data-key="copyright">&copy; 2025 Lab_Math. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
-</body>
 
+    <script>
+        // Translations dictionary
+        const translations = {
+            fr: {
+                // Navigation
+                "nav-home": "Accueil",
+                "nav-membership": "Adhésion",
+                "nav-admin": "Admin",
+                
+                // Hero section
+                "hero-desc": "Laboratoire de Mathématiques Appliquées<br>Recherche & Innovation",
+                "btn-join": "Rejoindre le laboratoire",
+                "btn-admin": "Espace Admin",
+                
+                // Cards
+                "card1-title": "Mathématiques Appliquées",
+                "card1-desc": "Recherche de pointe en modélisation mathématique et algorithmique.",
+                "card2-title": "Innovation",
+                "card2-desc": "Développement de solutions innovantes pour les défis contemporains.",
+                "card3-title": "Collaboration",
+                "card3-desc": "Un réseau de chercheurs et d'experts en mathématiques appliquées.",
+                
+                // Footer
+                "footer-desc": "Laboratoire de Mathématiques Appliquées et de modélisation des phénomènes démographiques et autres",
+                "footer-links": "Liens rapides",
+                "footer-partner": "Devenir Partenaire Stratégique ou Demander une expertise technique",
+                "footer-admin": "Admin",
+                "copyright": "© 2025 Lab_Math. Tous droits réservés."
+            },
+            en: {
+                // Navigation
+                "nav-home": "Home",
+                "nav-membership": "Membership",
+                "nav-admin": "Admin",
+                
+                // Hero section
+                "hero-desc": "Laboratory of Applied Mathematics<br>Research & Innovation",
+                "btn-join": "Join the laboratory",
+                "btn-admin": "Admin Space",
+                
+                // Cards
+                "card1-title": "Applied Mathematics",
+                "card1-desc": "Cutting-edge research in mathematical modeling and algorithms.",
+                "card2-title": "Innovation",
+                "card2-desc": "Developing innovative solutions for contemporary challenges.",
+                "card3-title": "Collaboration",
+                "card3-desc": "A network of researchers and experts in applied mathematics.",
+                
+                // Footer
+                "footer-desc": "Laboratory of Applied Mathematics and modeling of demographic phenomena and others",
+                "footer-links": "Quick links",
+                "footer-partner": "Become a Strategic Partner or Request Technical Expertise",
+                "footer-admin": "Admin",
+                "copyright": "© 2025 Lab_Math. All rights reserved."
+            }
+        };
+        
+        let currentLang = 'fr';
+        
+        // Function to update all text content
+        function updateLanguage(lang) {
+            // Update all elements with data-key attribute
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    // Handle HTML content for elements that may contain HTML
+                    if (key === 'hero-desc') {
+                        element.innerHTML = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+            
+            // Update button text
+            const langText = document.getElementById('langText');
+            if (langText) {
+                langText.textContent = lang.toUpperCase();
+            }
+            
+            // Save preference to localStorage
+            localStorage.setItem('lab_math_language', lang);
+        }
+        
+        // Toggle language function
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            updateLanguage(currentLang);
+        }
+        
+        // Initialize language from localStorage or default to French
+        function initLanguage() {
+            const savedLang = localStorage.getItem('lab_math_language');
+            if (savedLang && (savedLang === 'fr' || savedLang === 'en')) {
+                currentLang = savedLang;
+                updateLanguage(currentLang);
+            } else {
+                // Check browser language
+                const browserLang = navigator.language || navigator.userLanguage;
+                if (browserLang.startsWith('en')) {
+                    currentLang = 'en';
+                    updateLanguage(currentLang);
+                } else {
+                    currentLang = 'fr';
+                    updateLanguage(currentLang);
+                }
+            }
+        }
+        
+        // Add event listener to language switch button
+        const langSwitchBtn = document.getElementById('langSwitch');
+        if (langSwitchBtn) {
+            langSwitchBtn.addEventListener('click', toggleLanguage);
+        }
+        
+        // Initialize language on page load
+        initLanguage();
+    </script>
+</body>
 </html>
