@@ -525,7 +525,7 @@
                 try {
                     showDebug('Vérification du token existant...');
                     
-                    const response = await fetch('/.netlify/functions/membership/members', {
+                    const response = await fetch('/api/membership/members', {
                         headers: {
                             'Authorization': `Bearer ${adminToken}`
                         }
@@ -570,7 +570,7 @@
             try {
                 showDebug('Tentative de connexion...');
                 
-                const response = await fetch('/.netlify/functions/membership/login', {
+                const response = await fetch('/api/membership/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ password: password })
@@ -629,7 +629,7 @@
                     tbody.innerHTML = '<tr><td colspan="8" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>';
                 }
                 
-                const response = await fetch('/.netlify/functions/membership/members', {
+                const response = await fetch('/api/membership/members', {
                     headers: {
                         'Authorization': `Bearer ${adminToken}`
                     }
@@ -807,7 +807,7 @@
             try {
                 showDebug(`Mise à jour statut: ${id} -> ${newStatus}`);
                 
-                const response = await fetch(`/.netlify/functions/membership/update/${id}`, {
+                const response = await fetch(`/api/membership/update/${id}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',

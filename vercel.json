@@ -1,0 +1,3 @@
+{ "rewrites": [
+  { "source": "/", "destination": "/membership.html" },
+  { "source": "/admin", "destination": "/admin-memberships.html" } ] }
