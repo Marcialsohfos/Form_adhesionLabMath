@@ -514,6 +514,8 @@
             }
         }
 
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
         // Vérifier l'authentification de manière stricte
         async function checkAuth() {
             // Toujours commencer par cacher le contenu admin et montrer l'écran de login
@@ -704,10 +706,10 @@
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td>${member.id ? member.id.substring(0, 8) + '...' : 'N/A'}</td>
-                    <td>${member.prenom || ''} ${member.nom || ''}</td>
-                    <td>${member.email || ''}</td>
-                    <td>${member.telephone || ''}</td>
-                    <td>${member.domaine || ''}</td>
+                    <td>${esc(member.prenom)} ${esc(member.nom)}</td>
+                    <td>${esc(member.email)}</td>
+                    <td>${esc(member.telephone)}</td>
+                    <td>${esc(member.domaine)}</td>
                     <td>${member.date_soumission ? new Date(member.date_soumission).toLocaleDateString('fr-FR') : 'N/A'}</td>
                     <td><span class="status-badge status-${member.statut || 'en_attente'}">${member.statut || 'en_attente'}</span></td>
                     <td>
@@ -778,7 +780,7 @@
             ];
             
             fields.forEach(field => {
-                html += `<p><strong><i class="fas fa-${field.icon}" style="color: var(--primary);"></i> ${field.label}:</strong> ${field.value}</p>`;
+                html += `<p><strong><i class="fas fa-${field.icon}" style="color: var(--primary);"></i> ${field.label}:</strong> ${esc(field.value)}</p>`;
             });
             
             html += `<p><strong><i class="fas fa-tag" style="color: var(--primary);"></i> Statut:</strong> <span class="status-badge status-${member.statut}">${member.statut}</span></p>`;

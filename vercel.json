@@ -1,3 +1,5 @@
 { "rewrites": [
   { "source": "/", "destination": "/membership.html" },
-  { "source": "/admin", "destination": "/admin-memberships.html" } ] }
+  { "source": "/admin", "destination": "/admin-memberships.html" },
+  { "source": "/api/membership/:route", "destination": "/api/membership?route=:route" },
+  { "source": "/api/membership/:route/:id", "destination": "/api/membership?route=:route&id=:id" } ] }
